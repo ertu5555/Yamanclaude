@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Yaman Assist</string>
+    <string name="nav_assistant">Asistan</string>
+    <string name="nav_smart_home">Akıllı Ev</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="sign_in_with_google">Google ile Giriş Yap</string>
+    <string name="sign_out">Çıkış Yap</string>
+    <string name="auth_subtitle">Gemini destekli kişisel yapay zeka asistanınız ve Home Assistant kontrol merkeziniz. Telefon ve tabletinizde anında senkronize.</string>
+    <string name="voice_listening">Dinliyorum...</string>
+    <string name="voice_tap_to_speak">Sesli komut için dokun</string>
+    <string name="input_placeholder">Komut verin veya soru sorun...</string>
+    <string name="ha_settings_title">Home Assistant Bağlantısı</string>
+    <string name="ha_url_label">Sunucu Adresi (URL)</string>
+    <string name="ha_token_label">Uzun Ömürlü Erişim Belirteci (Token)</string>
+    <string name="ha_save_test">Kaydet ve Bağlantıyı Test Et</string>
+</resources>
