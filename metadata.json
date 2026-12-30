@@ -1,0 +1,6 @@
+{
+  "name": "Yaman Assist",
+  "description": "Android varsayılan dijital asistan destekli, Home Assistant WebSocket ve hibrit yapay zeka motorlu ultra hızlı Türkçe sesli asistan",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

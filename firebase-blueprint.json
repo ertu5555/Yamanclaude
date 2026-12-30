@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single conversation message synced between phone and tablet for the personal Gemini and smart home assistant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the message owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Author role of the message."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message content in plain text."
+        },
+        "actionSummary": {
+          "type": "string",
+          "description": "Optional summary of Home Assistant actions executed for this message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    },
+    "SmartRoutine": {
+      "title": "SmartRoutine",
+      "description": "A saved voice or text quick command / smart home routine synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the routine owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the quick command."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Natural-language command sent to Gemini and Home Assistant."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["lighting", "climate", "scene", "assistant"],
+          "description": "Functional category of the routine."
+        },
+        "iconKey": {
+          "type": "string",
+          "enum": ["light", "thermostat", "night", "home", "bolt", "spark"],
+          "description": "Icon identifier for UI rendering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "prompt", "category", "iconKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Per-user synced conversation history between user and Aura Ev assistant."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/SmartRoutine" },
+      "description": "Per-user synced quick smart home commands and routines."
+    }
+  }
+}
